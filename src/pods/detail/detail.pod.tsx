@@ -1,5 +1,4 @@
 import React from "react";
-import { useParams } from "react-router-dom";
 import { MemberDetail } from "@/pods/detail/detail.vm";
 import { Detail } from "@/pods/detail/detail.component";
 import { getMemberDetail } from "@/pods/detail/api/api";
