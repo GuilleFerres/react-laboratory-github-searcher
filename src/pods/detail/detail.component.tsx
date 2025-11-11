@@ -21,7 +21,14 @@ export const Detail: React.FC<Props> = (props) => {
       <p>name: {member.name}</p>
       <p>company: {member.company}</p>
       <p>bio: {member.bio}</p>
-      <Link to={routes.root}>Volver a la lista</Link>
+      <Link to={routes.root}>
+          <button
+            type="button" 
+            className="button"
+          >
+            ← Volver a la lista
+          </button>
+      </Link>
     </div>
     </>
   );

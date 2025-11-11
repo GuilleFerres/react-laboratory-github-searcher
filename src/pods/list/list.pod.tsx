@@ -7,15 +7,20 @@ import { mapMembersFromApiToVm } from "@/pods/list/list.mappers";
 
 interface Props {
   onSelect: (login: string) => void;
+  onSearchChange?: (company: string) => void;
+  initialCompany?: string;
 }
 export const ListPod: React.FC<Props> = (props) => {
-  const { onSelect } = props;
+  const { onSelect, onSearchChange, initialCompany = "" } = props;
   const [members, setMembers] = React.useState<Member[]>([]);
-  const [searchCompany, setSearchCompany] = React.useState<string>("");
+  const [searchCompany, setSearchCompany] = React.useState<string>(initialCompany);
 
   const handleSubmit = (value: string) => {
     setSearchCompany(value);
-  }
+    if (onSearchChange) {
+      onSearchChange(value);
+    }
+  };
 
   React.useEffect(() => {
     if (searchCompany) {
@@ -25,13 +30,10 @@ export const ListPod: React.FC<Props> = (props) => {
     }
   }, [searchCompany]);
 
-  React.useEffect(() => {
-    getMembers().then(mapMembersFromApiToVm).then(setMembers);
-  }, []);
-
   return (
     <div>
       <Form onSubmit={(value) => handleSubmit(value)} />
+      <h1 className="company-title">{searchCompany ? `Resultados para "${searchCompany.toUpperCase()}"` : "Resultados para 'LEMONCODE'"}</h1>
       <List members={members} onSelect={onSelect} />
     </div>
   );
